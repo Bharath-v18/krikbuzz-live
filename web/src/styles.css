@@ -1,0 +1,43 @@
+:root { --bg:#f3f5f2; --card:#fff; --text:#16201c; --muted:#55645d; --brand:#0b3d2e; --accent:#d9f24a; --danger:#b3261e; --line:#dde3df; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0e1512; --card:#17211d; --text:#eaf1ed; --muted:#a3b3ab; --line:#2a3732; --danger:#ff8a80; } }
+* { box-sizing: border-box; margin: 0; }
+body { font: 16px/1.45 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+header { position: sticky; top: 0; z-index: 2; background: var(--brand); color: #fff; }
+header, main { padding-inline: max(12px, calc(50% - 320px)); }
+.bar { display: flex; align-items: center; gap: 12px; padding-top: 10px; }
+h1 { font-size: 1.05rem; flex: 1; }
+h2 { font-size: 1rem; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+h2 span, .meta, .when, small { color: var(--muted); font-weight: 400; font-size: .85rem; }
+.status { font-size: .8rem; } .status.live { color: var(--accent); }
+.score { padding: 8px 0; min-height: 96px; } .score .meta, .teams span { color: #b9d0c6; }
+.runs { font-size: 2.4rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.15; } .runs small { color: #b9d0c6; font-size: 1rem; }
+.tabs { display: flex; overflow-x: auto; }
+.tabs button { flex: 1; background: none; color: #cfe0d9; border: 0; border-bottom: 3px solid transparent; border-radius: 0; padding: 10px 8px; }
+.tabs button[aria-selected=true] { color: #fff; border-bottom-color: var(--accent); }
+main { padding-block: 12px 40px; }
+button { font: inherit; min-height: 44px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--brand); background: var(--brand); color: #fff; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+button.secondary { background: transparent; color: var(--text); border-color: var(--line); }
+button.link { background: none; border: 0; color: inherit; text-decoration: underline; }
+button[aria-pressed=true] { background: var(--accent); color: #16201c; opacity: 1; }
+:focus-visible { outline: 3px solid #f5a623; outline-offset: 2px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 12px; overflow-x: auto; }
+.card ul { padding-left: 18px; margin-top: 8px; } .card ul.plain, .card ul.chat { list-style: none; padding: 0; }
+label { display: block; margin-bottom: 10px; font-size: .9rem; }
+input { font: inherit; width: 100%; min-height: 44px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+.row { display: flex; gap: 8px; margin-top: 8px; } .row input { flex: 1; min-width: 0; }
+.buckets { display: flex; gap: 8px; margin: 10px 0; } .buckets button { flex: 1; }
+.suggest { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 10px; } .suggest button { font-size: .85rem; }
+.qa { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; }
+.feed { list-style: none; padding: 0; }
+.feed li { display: flex; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+.chip { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--line); font-weight: 700; }
+.chip.four { background: #1565c0; color: #fff; } .chip.six { background: var(--accent); color: #16201c; } .chip.w { background: #b3261e; color: #fff; }
+.tag { font-size: .65rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; margin-left: 6px; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: 6px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: right; } th:first-child { text-align: left; } th small { display: block; }
+tbody th { font-weight: 500; } tr.me { font-weight: 800; }
+.chat { max-height: 45vh; overflow-y: auto; } .chat li { padding: 4px 0; overflow-wrap: anywhere; }
+.notice { padding: 10px 0; color: var(--muted); } .notice.error { color: var(--danger); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 8px; top: 8px; z-index: 3; background: #fff; color: #000; padding: 8px; }
